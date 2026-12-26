@@ -7,10 +7,11 @@
   <style>
     :root {
       --lavender: #c8b6e2;
-      --lavender-deep: #8b72b5;
+      --lavender-deep: #7b61a8;
+      --twilight: #4b3869;
       --cream: #fdfaf5;
-      --soft-bg: #f6f2fb;
-      --text: #3a3248;
+      --soft-bg: #f4eefb;
+      --text: #352c44;
       --muted: #6f6582;
     }
 
@@ -18,7 +19,7 @@
 
     body {
       font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(180deg, var(--soft-bg) 0%, var(--cream) 100%);
+      background: linear-gradient(180deg, var(--soft-bg) 0%, var(--cream) 55%, #f2ebfa 100%);
       color: var(--text);
       line-height: 1.6;
     }
@@ -26,10 +27,10 @@
     nav {
       position: sticky;
       top: 0;
-      background: rgba(253, 250, 245, 0.88);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(200, 182, 226, 0.4);
-      padding: 1rem 2rem;
+      background: rgba(253, 250, 245, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200, 182, 226, 0.45);
+      padding: 0.9rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -37,17 +38,27 @@
     }
 
     .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
       font-weight: 700;
       letter-spacing: 0.2em;
       color: var(--lavender-deep);
       text-decoration: none;
     }
 
+    .nav-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
     .nav-links a {
       margin-left: 1.5rem;
       text-decoration: none;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
     }
 
@@ -55,116 +66,212 @@
 
     header.hero {
       text-align: center;
-      padding: 4rem 1.5rem 3rem;
-      max-width: 1000px;
+      padding: 2.5rem 1.5rem 3.5rem;
+      max-width: 1100px;
       margin: 0 auto;
     }
 
-    .logo {
-      width: 180px;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 50%;
-      box-shadow: 0 10px 30px rgba(139, 114, 181, 0.2);
-      margin-bottom: 1.5rem;
+    .banner-photo {
+      width: 100%;
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(75, 56, 105, 0.2);
+      display: block;
+      margin-bottom: 1.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--lavender-deep), #a388cf);
+      color: #ffffff;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
     }
 
     h1 {
-      font-size: 2.8rem;
+      font-size: 2.6rem;
       letter-spacing: 0.22em;
-      color: var(--lavender-deep);
+      color: var(--twilight);
       font-weight: 300;
     }
 
     .subtitle {
       color: var(--muted);
-      margin: 0.5rem 0 2rem;
-      font-size: 1.1rem;
-    }
-
-    .hero-photo {
-      width: 100%;
-      max-width: 900px;
-      border-radius: 20px;
-      box-shadow: 0 18px 45px rgba(139, 114, 181, 0.18);
+      margin-top: 0.4rem;
+      font-size: 1.05rem;
     }
 
     section {
-      max-width: 1000px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 4rem 1.5rem;
     }
 
     h2 {
       text-align: center;
-      font-size: 1.8rem;
-      letter-spacing: 0.15em;
+      font-size: 1.75rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--lavender-deep);
       margin-bottom: 2.5rem;
     }
 
-    .grid {
+    /* Album Showcase */
+    .album-feature {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: 320px 1fr;
+      gap: 2rem;
+      align-items: start;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(200, 182, 226, 0.5);
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 12px 35px rgba(123, 97, 168, 0.1);
+      margin-bottom: 3rem;
     }
 
-    .card {
-      background: #ffffff;
-      border: 1px solid rgba(200, 182, 226, 0.45);
+    .album-cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
       border-radius: 16px;
-      padding: 1.5rem 1.25rem;
-      text-align: center;
-      box-shadow: 0 6px 20px rgba(139, 114, 181, 0.08);
+      box-shadow: 0 12px 30px rgba(75, 56, 105, 0.18);
     }
 
-    .card h3 {
-      color: var(--lavender-deep);
+    .album-meta h3 {
+      font-size: 1.5rem;
+      color: var(--twilight);
+      letter-spacing: 0.06em;
       margin-bottom: 0.25rem;
-      font-size: 1.2rem;
     }
 
-    .role {
-      font-size: 0.85rem;
+    .album-meta p {
       color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
     }
 
     .tracklist {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      max-width: 700px;
-      margin: 0 auto;
+      gap: 0.85rem;
     }
 
     .track {
       background: #ffffff;
       border: 1px solid rgba(200, 182, 226, 0.45);
       border-radius: 14px;
-      padding: 1rem 1.25rem;
+      padding: 0.85rem 1.15rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem;
+    }
+
+    .track-info {
+      display: flex;
+      flex-direction: column;
     }
 
     .track-title { font-weight: 600; color: var(--text); }
-    .track audio { height: 36px; max-width: 100%; }
+    .track-genre { font-size: 0.8rem; color: var(--muted); }
+    .track audio { height: 34px; max-width: 100%; }
 
-    .video-box {
-      text-align: center;
+    /* Member Grid */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 1.25rem;
     }
+
+    .member-card {
+      background: #ffffff;
+      border: 1px solid rgba(200, 182, 226, 0.45);
+      border-radius: 18px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(123, 97, 168, 0.09);
+      transition: transform 0.2s ease;
+    }
+
+    .member-card:hover { transform: translateY(-4px); }
+
+    .member-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    .member-body {
+      padding: 1.15rem 1rem 1.35rem;
+    }
+
+    .member-body h3 {
+      color: var(--twilight);
+      font-size: 1.18rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .role {
+      font-size: 0.78rem;
+      color: var(--lavender-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+
+    .member-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Debut Album Compact Card */
+    .debut-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(200, 182, 226, 0.45);
+      border-radius: 20px;
+      padding: 1.75rem;
+    }
+
+    .debut-box h3 {
+      text-align: center;
+      color: var(--twilight);
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* Video & Fandom */
+    .video-box { text-align: center; }
 
     .video-box video {
       width: 100%;
-      max-width: 800px;
-      border-radius: 16px;
-      box-shadow: 0 12px 35px rgba(139, 114, 181, 0.18);
+      max-width: 820px;
+      border-radius: 18px;
+      box-shadow: 0 14px 40px rgba(75, 56, 105, 0.18);
+    }
+
+    .fandom-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid rgba(200, 182, 226, 0.5);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(123, 97, 168, 0.08);
+    }
+
+    .fandom-card h3 {
+      color: var(--lavender-deep);
+      margin-bottom: 0.6rem;
     }
 
     footer {
@@ -174,82 +281,152 @@
       font-size: 0.9rem;
       border-top: 1px solid rgba(200, 182, 226, 0.35);
     }
+
+    @media (max-width: 780px) {
+      .album-feature {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
 
   <nav>
-    <a class="nav-brand" href="#">DAYDREAM</a>
+    <a class="nav-brand" href="#">
+      <img src="logo.jpg" alt="DAYDREAM Logo" />
+      <span>DAYDREAM</span>
+    </a>
     <div class="nav-links">
+      <a href="#comeback">2nd Mini Album</a>
       <a href="#members">Members</a>
-      <a href="#music">Music</a>
+      <a href="#discography">Debut</a>
       <a href="#holiday">Holiday</a>
       <a href="#fandom">Cloud9</a>
     </div>
   </nav>
 
   <header class="hero">
-    <img src="logo.jpg" alt="DAYDREAM Logo" class="logo" />
+    <img src="banner-2nd.jpg" alt="DAYDREAM 2nd Mini Album Banner" class="banner-photo" />
+    <div class="badge">Out Now • 2nd Mini Album</div>
     <h1>DAYDREAM</h1>
-    <p class="subtitle">데이드림 • Debut Mini-Album <em>HEAD IN THE CLOUDS</em></p>
-    <img src="group-holiday.jpg" alt="DAYDREAM Holiday Group Photo" class="hero-photo" />
+    <p class="subtitle">데이드림 • Five voices floating between twilight and starlight</p>
   </header>
 
-  <section id="members">
-    <h2>Members</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Minji</h3>
-        <div class="role">Leader</div>
-        <p>Warm, confident presence guiding DAYDREAM's dreamy sound.</p>
-      </div>
-      <div class="card">
-        <h3>Sora</h3>
-        <div class="role">Vocal & Energy</div>
-        <p>Bright, playful spark with effortless charm.</p>
-      </div>
-      <div class="card">
-        <h3>Yuna</h3>
-        <div class="role">Vocal</div>
-        <p>Sweet, airy tone like cotton candy on a winter afternoon.</p>
-      </div>
-      <div class="card">
-        <h3>Haerin</h3>
-        <div class="role">Visual & Mood</div>
-        <p>Serene, ethereal aura at the heart of the concept.</p>
-      </div>
-      <div class="card">
-        <h3>Chaeun</h3>
-        <div class="role">Maknae</div>
-        <p>Cheerful, bubbly energy that lights up every stage.</p>
+  <section id="comeback">
+    <h2>2nd Mini Album</h2>
+    <div class="album-feature">
+      <img src="album-2nd.jpg" alt="DAYDREAM 2nd Mini Album Cover" class="album-cover" />
+      <div class="album-meta">
+        <h3>DAYDREAM — 2ND MINI ALBUM</h3>
+        <p>Four tracks spanning anthemic pop-rock, sun-soaked Caribbean bossa nova, liquid DnB, and late-night UK garage.</p>
+        <div class="tracklist">
+          <div class="track">
+            <div class="track-info">
+              <span class="track-title">01. Break the Clouds</span>
+              <span class="track-genre">Anthemic Pop-Rock • 126 BPM</span>
+            </div>
+            <audio controls src="break-the-clouds.mp3"></audio>
+          </div>
+          <div class="track">
+            <div class="track-info">
+              <span class="track-title">02. Island Daydream</span>
+              <span class="track-genre">Tropical Bossa Nova • 98 BPM</span>
+            </div>
+            <audio controls src="island-daydream.mp3"></audio>
+          </div>
+          <div class="track">
+            <div class="track-info">
+              <span class="track-title">03. Never Fade</span>
+              <span class="track-genre">Ballad / Liquid DnB • 140 BPM</span>
+            </div>
+            <audio controls src="never-fade.mp3"></audio>
+          </div>
+          <div class="track">
+            <div class="track-info">
+              <span class="track-title">04. Neon Lullaby</span>
+              <span class="track-genre">Dreamy UK Garage • 132 BPM</span>
+            </div>
+            <audio controls src="neon-lullaby.mp3"></audio>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="music">
-    <h2>HEAD IN THE CLOUDS</h2>
-    <div class="tracklist">
-      <div class="track">
-        <span class="track-title">01. Sugar Cloud</span>
-        <audio controls src="sugar-cloud.mp3"></audio>
+  <section id="members">
+    <h2>Members</h2>
+    <div class="member-grid">
+      <div class="member-card">
+        <img src="minji.jpg" alt="Minji" />
+        <div class="member-body">
+          <h3>Minji</h3>
+          <div class="role">Leader</div>
+          <p>Warm, confident presence guiding DAYDREAM's sound.</p>
+        </div>
       </div>
-      <div class="track">
-        <span class="track-title">02. Skip the Alarm</span>
-        <audio controls src="skip-the-alarm.mp3"></audio>
+      <div class="member-card">
+        <img src="sora.jpg" alt="Sora" />
+        <div class="member-body">
+          <h3>Sora</h3>
+          <div class="role">Vocal & Energy</div>
+          <p>Bright, playful spark with effortless charm.</p>
+        </div>
       </div>
-      <div class="track">
-        <span class="track-title">03. Vanilla Sky</span>
-        <audio controls src="vanilla-sky.mp3"></audio>
+      <div class="member-card">
+        <img src="yuna.jpg" alt="Yuna" />
+        <div class="member-body">
+          <h3>Yuna</h3>
+          <div class="role">Vocal</div>
+          <p>Sweet, airy tone like cotton candy at twilight.</p>
+        </div>
       </div>
-      <div class="track">
-        <span class="track-title">04. Car Ride Home</span>
-        <audio controls src="car-ride-home.mp3"></audio>
+      <div class="member-card">
+        <img src="haerin.jpg" alt="Haerin" />
+        <div class="member-body">
+          <h3>Haerin</h3>
+          <div class="role">Visual & Mood</div>
+          <p>Serene, ethereal aura at the heart of the concept.</p>
+        </div>
+      </div>
+      <div class="member-card">
+        <img src="chaeun.jpg" alt="Chaeun" />
+        <div class="member-body">
+          <h3>Chaeun</h3>
+          <div class="role">Maknae</div>
+          <p>Cheerful, bubbly energy that lights up every stage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="discography">
+    <h2>Debut Mini-Album</h2>
+    <div class="debut-box">
+      <h3>HEAD IN THE CLOUDS</h3>
+      <div class="tracklist">
+        <div class="track">
+          <span class="track-title">01. Sugar Cloud</span>
+          <audio controls src="sugar-cloud.mp3"></audio>
+        </div>
+        <div class="track">
+          <span class="track-title">02. Skip the Alarm</span>
+          <audio controls src="skip-the-alarm.mp3"></audio>
+        </div>
+        <div class="track">
+          <span class="track-title">03. Vanilla Sky</span>
+          <audio controls src="vanilla-sky.mp3"></audio>
+        </div>
+        <div class="track">
+          <span class="track-title">04. Car Ride Home</span>
+          <audio controls src="car-ride-home.mp3"></audio>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="holiday">
-    <h2>Holiday Greeting</h2>
+    <h2>Holiday Special</h2>
     <div class="video-box">
       <video controls poster="group-holiday.jpg">
         <source src="holiday-greeting.mp4" type="video/mp4" />
@@ -260,10 +437,10 @@
 
   <section id="fandom">
     <h2>Cloud9</h2>
-    <div class="card" style="max-width: 650px; margin: 0 auto;">
+    <div class="fandom-card">
       <h3>Official Fandom: Cloud9</h3>
-      <p style="margin-top: 0.75rem;">
-        Floating above the everyday in pastel lavender and cream white. Thank you for dreaming with DAYDREAM.
+      <p>
+        Floating above the everyday in pastel lavender and cream white. Thank you for dreaming with DAYDREAM through every era.
       </p>
     </div>
   </section>
