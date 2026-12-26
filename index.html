@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAYDREAM (데이드림) — Official Site</title>
+  <style>
+    :root {
+      --lavender: #c8b6e2;
+      --lavender-deep: #8b72b5;
+      --cream: #fdfaf5;
+      --soft-bg: #f6f2fb;
+      --text: #3a3248;
+      --muted: #6f6582;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, var(--soft-bg) 0%, var(--cream) 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(253, 250, 245, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(200, 182, 226, 0.4);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--lavender-deep);
+      text-decoration: none;
+    }
+
+    .nav-links a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--lavender-deep); }
+
+    header.hero {
+      text-align: center;
+      padding: 4rem 1.5rem 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 10px 30px rgba(139, 114, 181, 0.2);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      letter-spacing: 0.22em;
+      color: var(--lavender-deep);
+      font-weight: 300;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0.5rem 0 2rem;
+      font-size: 1.1rem;
+    }
+
+    .hero-photo {
+      width: 100%;
+      max-width: 900px;
+      border-radius: 20px;
+      box-shadow: 0 18px 45px rgba(139, 114, 181, 0.18);
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--lavender-deep);
+      margin-bottom: 2.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(200, 182, 226, 0.45);
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(139, 114, 181, 0.08);
+    }
+
+    .card h3 {
+      color: var(--lavender-deep);
+      margin-bottom: 0.25rem;
+      font-size: 1.2rem;
+    }
+
+    .role {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+
+    .tracklist {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .track {
+      background: #ffffff;
+      border: 1px solid rgba(200, 182, 226, 0.45);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .track-title { font-weight: 600; color: var(--text); }
+    .track audio { height: 36px; max-width: 100%; }
+
+    .video-box {
+      text-align: center;
+    }
+
+    .video-box video {
+      width: 100%;
+      max-width: 800px;
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(139, 114, 181, 0.18);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(200, 182, 226, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-brand" href="#">DAYDREAM</a>
+    <div class="nav-links">
+      <a href="#members">Members</a>
+      <a href="#music">Music</a>
+      <a href="#holiday">Holiday</a>
+      <a href="#fandom">Cloud9</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <img src="logo.jpg" alt="DAYDREAM Logo" class="logo" />
+    <h1>DAYDREAM</h1>
+    <p class="subtitle">데이드림 • Debut Mini-Album <em>HEAD IN THE CLOUDS</em></p>
+    <img src="group-holiday.jpg" alt="DAYDREAM Holiday Group Photo" class="hero-photo" />
+  </header>
+
+  <section id="members">
+    <h2>Members</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Minji</h3>
+        <div class="role">Leader</div>
+        <p>Warm, confident presence guiding DAYDREAM's dreamy sound.</p>
+      </div>
+      <div class="card">
+        <h3>Sora</h3>
+        <div class="role">Vocal & Energy</div>
+        <p>Bright, playful spark with effortless charm.</p>
+      </div>
+      <div class="card">
+        <h3>Yuna</h3>
+        <div class="role">Vocal</div>
+        <p>Sweet, airy tone like cotton candy on a winter afternoon.</p>
+      </div>
+      <div class="card">
+        <h3>Haerin</h3>
+        <div class="role">Visual & Mood</div>
+        <p>Serene, ethereal aura at the heart of the concept.</p>
+      </div>
+      <div class="card">
+        <h3>Chaeun</h3>
+        <div class="role">Maknae</div>
+        <p>Cheerful, bubbly energy that lights up every stage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="music">
+    <h2>HEAD IN THE CLOUDS</h2>
+    <div class="tracklist">
+      <div class="track">
+        <span class="track-title">01. Sugar Cloud</span>
+        <audio controls src="sugar-cloud.mp3"></audio>
+      </div>
+      <div class="track">
+        <span class="track-title">02. Skip the Alarm</span>
+        <audio controls src="skip-the-alarm.mp3"></audio>
+      </div>
+      <div class="track">
+        <span class="track-title">03. Vanilla Sky</span>
+        <audio controls src="vanilla-sky.mp3"></audio>
+      </div>
+      <div class="track">
+        <span class="track-title">04. Car Ride Home</span>
+        <audio controls src="car-ride-home.mp3"></audio>
+      </div>
+    </div>
+  </section>
+
+  <section id="holiday">
+    <h2>Holiday Greeting</h2>
+    <div class="video-box">
+      <video controls poster="group-holiday.jpg">
+        <source src="holiday-greeting.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </section>
+
+  <section id="fandom">
+    <h2>Cloud9</h2>
+    <div class="card" style="max-width: 650px; margin: 0 auto;">
+      <h3>Official Fandom: Cloud9</h3>
+      <p style="margin-top: 0.75rem;">
+        Floating above the everyday in pastel lavender and cream white. Thank you for dreaming with DAYDREAM.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 DAYDREAM (데이드림) • For Cloud9
+  </footer>
+
+</body>
+</html>
