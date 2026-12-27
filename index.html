@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA:LINE Entertainment — Official</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08080c;
+      --surface: #12121a;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f5f5f7;
+      --muted: #9a9aa8;
+      --daydream: #d8c8ff;
+      --kronx: #ff2e93;
+      --block7: #ff6b35;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.25rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(8, 8, 12, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+    }
+
+    .logo span {
+      color: var(--kronx);
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    nav a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 6% 4rem;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(216, 200, 255, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(255, 46, 147, 0.14), transparent 45%);
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      line-height: 1.05;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(135deg, #ffffff 0%, #c8c8d8 60%, #ff8cc6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .cta-btn {
+      padding: 0.85rem 2.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .cta-btn:hover {
+      background: #ffffff;
+      color: #08080c;
+      border-color: #ffffff;
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 6%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .section-header span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* Artist Grid */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .artist-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .artist-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .artist-card.kronx:hover {
+      border-color: var(--kronx);
+      box-shadow: 0 12px 40px rgba(255, 46, 147, 0.2);
+    }
+
+    .artist-card.daydream:hover {
+      border-color: var(--daydream);
+      box-shadow: 0 12px 40px rgba(216, 200, 255, 0.18);
+    }
+
+    .artist-card.block7:hover {
+      border-color: var(--block7);
+      box-shadow: 0 12px 40px rgba(255, 107, 53, 0.18);
+    }
+
+    .card-banner {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    /* Fallback gradients if images aren't uploaded yet */
+    .kronx .card-banner {
+      background-image:
+        linear-gradient(to top, rgba(18,18,26,1) 0%, rgba(18,18,26,0.15) 60%),
+        url('kronx/assets/group.jpg'),
+        linear-gradient(135deg, #1a0b16, #ff2e93);
+    }
+
+    .daydream .card-banner {
+      background-image:
+        linear-gradient(to top, rgba(18,18,26,1) 0%, rgba(18,18,26,0.15) 60%),
+        url('daydream/assets/group.jpg'),
+        linear-gradient(135deg, #2b2440, #d8c8ff);
+    }
+
+    .block7 .card-banner {
+      background-image:
+        linear-gradient(to top, rgba(18,18,26,1) 0%, rgba(18,18,26,0.2) 60%),
+        linear-gradient(135deg, #1b1614, #ff6b35);
+    }
+
+    .badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(8, 8, 12, 0.75);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+    }
+
+    .kronx .badge { color: var(--kronx); border-color: rgba(255, 46, 147, 0.5); }
+    .daydream .badge { color: var(--daydream); border-color: rgba(216, 200, 255, 0.5); }
+    .block7 .badge { color: var(--block7); border-color: rgba(255, 107, 53, 0.5); }
+
+    .card-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .artist-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+
+    .artist-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .artist-desc {
+      font-size: 0.92rem;
+      color: #d0d0dc;
+      margin-bottom: 1.5rem;
+    }
+
+    .visit-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .kronx .visit-link { color: var(--kronx); }
+    .daydream .visit-link { color: var(--daydream); }
+    .block7 .visit-link { color: var(--muted); }
+
+    /* News / Releases */
+    .news-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .news-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .news-date {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .news-title {
+      font-weight: 600;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .news-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 6%;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">NOVA<span>:</span>LINE</div>
+    <nav>
+      <a href="#artists">Artists</a>
+      <a href="#releases">Releases</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Next-Generation K-Pop Label</div>
+      <h1>NOVA:LINE</h1>
+      <p>Shaping new frequencies across sound, visual storytelling, and digital stagecraft. Home to DAYDREAM and KRON:X.</p>
+      <a href="#artists" class="cta-btn">Explore Roster</a>
+    </section>
+
+    <section id="artists">
+      <div class="section-header">
+        <h2>Artists</h2>
+        <span>OFFICIAL ROSTER</span>
+      </div>
+
+      <div class="roster-grid">
+        <!-- KRON:X -->
+        <a href="./kronx/" class="artist-card kronx">
+          <div class="card-banner">
+            <span class="badge">Comeback Now</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="artist-name">KRON:X</div>
+              <div class="artist-meta">5 Members · Fandom: SYNC · Cyber-Pop / Hyperpop</div>
+              <p class="artist-desc">High-voltage futuristic girl group pushing past the limits with their 2nd Mini-Album, <em>OVERCLOCKED</em>.</p>
+            </div>
+            <span class="visit-link">Enter KRON:X Site →</span>
+          </div>
+        </a>
+
+        <!-- DAYDREAM -->
+        <a href="./daydream/" class="artist-card daydream">
+          <div class="card-banner">
+            <span class="badge">Active</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="artist-name">DAYDREAM</div>
+              <div class="artist-meta">5 Members · Fandom: Cloud9 · Dreamy Pop</div>
+              <p class="artist-desc">Pastel lavender melodies and luminous choreography, featuring 1st Mini-Album <em>HEAD IN THE CLOUDS</em>.</p>
+            </div>
+            <span class="visit-link">Enter DAYDREAM Site →</span>
+          </div>
+        </a>
+
+        <!-- BLOCK 7 (Teaser) -->
+        <div class="artist-card block7">
+          <div class="card-banner">
+            <span class="badge">Coming Soon</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="artist-name">BLOCK 7</div>
+              <div class="artist-meta">Boy Group · Street Hip-Hop / Pop</div>
+              <p class="artist-desc">NOVA:LINE's upcoming boy group project. Official debut site and concept teasers launching soon.</p>
+            </div>
+            <span class="visit-link">Stay Tuned</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="releases">
+      <div class="section-header">
+        <h2>Latest Releases</h2>
+        <span>DISCOGRAPHY</span>
+      </div>
+
+      <div class="news-list">
+        <a href="./kronx/" class="news-item">
+          <span class="news-date">2026.12</span>
+          <span class="news-title">KRON:X — 2nd Mini-Album 'OVERCLOCKED' (Title: "PINK VOLTAGE")</span>
+          <span class="news-tag">KRON:X →</span>
+        </a>
+        <a href="./daydream/" class="news-item">
+          <span class="news-date">2026.12</span>
+          <span class="news-title">DAYDREAM — 1st Mini-Album 'HEAD IN THE CLOUDS' (Title: "Sugar Cloud")</span>
+          <span class="news-tag">DAYDREAM →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 NOVA:LINE ENTERTAINMENT. ALL RIGHTS RESERVED.
+  </footer>
+
+</body>
+</html>
