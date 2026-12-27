@@ -288,11 +288,41 @@
       }
       .nav-links { display: none; }
     }
+
+  .novaline-back {
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    background: rgba(255, 253, 250, 0.82);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(180, 155, 235, 0.45);
+    color: #5b4b8a;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(130, 105, 195, 0.12);
+    transition: all 0.2s ease;
+  }
+
+  .novaline-back:hover {
+    background: #e6dcff;
+    color: #3d2c6d;
+    border-color: #b79ced;
+    transform: translateY(-1px);
+  }
+    
   </style>
 </head>
 <body>
 
   <nav>
+    <a href="../" class="novaline-back">← NOVA:LINE</a>
     <a class="nav-brand" href="#">
       <img src="logo.jpg" alt="DAYDREAM Logo" />
       <span>DAYDREAM</span>
