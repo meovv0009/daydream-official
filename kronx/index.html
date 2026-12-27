@@ -283,3 +283,448 @@
     }
 
     /* Members */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--pink);
+      box-shadow: 0 14px 36px rgba(255, 46, 147, 0.18);
+    }
+
+    .member-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-2);
+    }
+
+    .member-body {
+      padding: 1.2rem;
+    }
+
+    .member-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.25rem;
+    }
+
+    .member-name span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .member-role {
+      font-size: 0.78rem;
+      color: var(--pink);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    .member-vibe {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Tracklist & Player */
+    .player-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .now-playing {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .now-playing-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--pink);
+    }
+
+    .now-playing-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+    }
+
+    audio {
+      width: 100%;
+      filter: invert(1) hue-rotate(180deg);
+      opacity: 0.9;
+    }
+
+    .track-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .track-item {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .track-item:hover,
+    .track-item.active {
+      border-color: var(--pink);
+      background: rgba(255, 46, 147, 0.08);
+    }
+
+    .track-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      color: var(--pink);
+    }
+
+    .track-title {
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .title-badge {
+      font-size: 0.68rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--pink);
+      color: #fff;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .track-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .track-len {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Lightstick */
+    .lightstick-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 360px) 1fr;
+      gap: 3rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+    }
+
+    .lightstick-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 46, 147, 0.3);
+      background: var(--surface-2);
+    }
+
+    .lightstick-info h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+
+    .greeting {
+      font-style: italic;
+      color: var(--pink);
+      margin-bottom: 1.2rem;
+    }
+
+    .modes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .mode-box {
+      padding: 0.9rem 1rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+
+    .mode-box strong {
+      display: block;
+      color: var(--chrome);
+      margin-bottom: 0.2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 6%;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 820px) {
+      .album-grid,
+      .lightstick-grid {
+        grid-template-columns: 1fr;
+      }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-left">
+      <a href="../" class="back-label">← NOVA:LINE</a>
+      <div class="brand">KRON:X</div>
+    </div>
+    <nav>
+      <a href="#concept">Concept</a>
+      <a href="#members">Members</a>
+      <a href="#tracklist">Tracklist</a>
+      <a href="#lightstick">Lightstick</a>
+    </nav>
+  </header>
+
+  <section class="hero" style="max-width:none;">
+    <div class="hero-content">
+      <div class="timecode">00:04:04 // 2ND MINI ALBUM</div>
+      <h1>OVERCLOCKED</h1>
+      <p class="hero-sub">Pushing the machine past its safety limits. High-voltage cyber-pop, hyperpop, and drum & bass from NOVA:LINE's 5-member girl group KRON:X.</p>
+      <div class="hero-actions">
+        <a href="#tracklist" class="btn-primary">Listen to Tracklist</a>
+        <a href="#members" class="btn-outline">Meet the Members</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="concept">
+    <div class="section-head">
+      <h2>Album Concept</h2>
+      <span>OVERDRIVE // COOLDOWN</span>
+    </div>
+    <div class="album-grid">
+      <img src="assets/cover.jpg" alt="KRON:X OVERCLOCKED Album Cover" class="album-cover" />
+      <div class="album-info">
+        <h3>OVERCLOCKED</h3>
+        <div class="album-meta">Title Track: "PINK VOLTAGE" · 5 Tracks</div>
+        <p>After introducing themselves as glitches in the system, KRON:X returns at maximum speed. <em>OVERCLOCKED</em> explores what happens when you run too fast, burn too bright, and refuse to slow down for anyone's clock—pairing electric magenta neon and liquid chrome with a sleek late-night cyber-club pulse.</p>
+        <div class="version-pills">
+          <span class="pill">OVERDRIVE Ver. (Holographic Chrome)</span>
+          <span class="pill">COOLDOWN Ver. (Matte Obsidian)</span>
+          <span class="pill">Fandom: SYNC</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="members">
+    <div class="section-head">
+      <h2>Members</h2>
+      <span>5-MEMBER LINEUP</span>
+    </div>
+    <div class="members-grid">
+      <div class="member-card">
+        <img src="assets/rina.jpg" alt="RINA" class="member-photo" />
+        <div class="member-body">
+          <div class="member-name">RINA <span>리나 · 20</span></div>
+          <div class="member-role">Leader · Main Vocalist</div>
+          <p class="member-vibe">Composed, razor-sharp anchor with clear, soaring metallic-edged vocals.</p>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <img src="assets/vera.jpg" alt="VERA" class="member-photo" />
+        <div class="member-body">
+          <div class="member-name">VERA <span>베라 · 20</span></div>
+          <div class="member-role">Main Rapper · Sub-Vocalist</div>
+          <p class="member-vibe">Bold and unapologetic with punchy, rapid-fire bilingual rap delivery.</p>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <img src="assets/jia.jpg" alt="JIA" class="member-photo" />
+        <div class="member-body">
+          <div class="member-name">JIA <span>지아 · 19</span></div>
+          <div class="member-role">Main Dancer · Lead Vocalist</div>
+          <p class="member-vibe">Kinetic, athletic precision paired with warm, agile R&B-leaning vocals.</p>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <img src="assets/seoyeon.jpg" alt="SEOYEON" class="member-photo" />
+        <div class="member-body">
+          <div class="member-name">SEOYEON <span>서연 · 19</span></div>
+          <div class="member-role">Lead Rapper · Visual · Center</div>
+          <p class="member-vibe">Icy cyber-chic visual known for sultry, breathy hooks and magnetic stares.</p>
+        </div>
+      </div>
+
+      <div class="member-card">
+        <img src="assets/haru.jpg" alt="HARU" class="member-photo" />
+        <div class="member-body">
+          <div class="member-name">HARU <span>하루 · 18</span></div>
+          <div class="member-role">Lead Dancer · Sub-Vocalist · Maknae</div>
+          <p class="member-vibe">Rebellious wild card bringing bright, percussive hyperpop energy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tracklist">
+    <div class="section-head">
+      <h2>Tracklist</h2>
+      <span>AUDIO PREVIEW</span>
+    </div>
+
+    <div class="player-shell">
+      <div class="now-playing">
+        <div>
+          <div class="now-playing-label">Now Playing</div>
+          <div class="now-playing-title" id="currentTitle">02. PINK VOLTAGE (Title)</div>
+        </div>
+        <div class="track-sub" id="currentGenre">Cyber-Pop / Hyperpop / DnB · 160 BPM</div>
+      </div>
+      <audio id="audioPlayer" controls src="assets/02-pink-voltage.mp3"></audio>
+    </div>
+
+    <div class="track-list" id="trackList">
+      <div class="track-item" data-src="assets/01-system-shock.mp3" data-title="01. SYSTEM SHOCK (Intro)" data-genre="Glitch-Hop / Cyberpunk Trap · 138 BPM">
+        <div class="track-num">01</div>
+        <div>
+          <div class="track-title">SYSTEM SHOCK (Intro)</div>
+          <div class="track-sub">Glitch-Hop / Cyberpunk Trap · 138 BPM</div>
+        </div>
+        <div class="track-len">1:42</div>
+      </div>
+
+      <div class="track-item active" data-src="assets/02-pink-voltage.mp3" data-title="02. PINK VOLTAGE (Title)" data-genre="Cyber-Pop / Hyperpop / DnB · 160 BPM">
+        <div class="track-num">02</div>
+        <div>
+          <div class="track-title">PINK VOLTAGE <span class="title-badge">Title</span></div>
+          <div class="track-sub">Cyber-Pop / Hyperpop / Drum & Bass · 160 BPM</div>
+        </div>
+        <div class="track-len">3:04</div>
+      </div>
+
+      <div class="track-item" data-src="assets/03-zero-latency.mp3" data-title="03. ZERO LATENCY" data-genre="Jersey Club / UK Garage / Pop · 144 BPM">
+        <div class="track-num">03</div>
+        <div>
+          <div class="track-title">ZERO LATENCY</div>
+          <div class="track-sub">Jersey Club / UK Garage / Pop · 144 BPM</div>
+        </div>
+        <div class="track-len">2:52</div>
+      </div>
+
+      <div class="track-item" data-src="assets/04-chrome-heart.mp3" data-title="04. CHROME HEART" data-genre="Dark Synth-R&B / Future Bass · 96 BPM">
+        <div class="track-num">04</div>
+        <div>
+          <div class="track-title">CHROME HEART</div>
+          <div class="track-sub">Dark Synth-R&B / Future Bass · 96 BPM</div>
+        </div>
+        <div class="track-len">3:18</div>
+      </div>
+
+      <div class="track-item" data-src="assets/05-afterglow.mp3" data-title="05. AFTERGLOW (4:04 AM)" data-genre="Deep House / Dreamy Electro-Pop · 124 BPM">
+        <div class="track-num">05</div>
+        <div>
+          <div class="track-title">AFTERGLOW (4:04 AM)</div>
+          <div class="track-sub">Deep House / Dreamy Electro-Pop · 124 BPM</div>
+        </div>
+        <div class="track-len">3:10</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lightstick">
+    <div class="section-head">
+      <h2>Official Lightstick</h2>
+      <span>SYNC // CHRONO-X</span>
+    </div>
+
+    <div class="lightstick-grid">
+      <img src="assets/lightstick.jpg" alt="KRON:X CHRONO-X Official Lightstick" class="lightstick-img" />
+      <div class="lightstick-info">
+        <h3>CHRONO-X</h3>
+        <div class="greeting">"Lock the clock—we are KRON:X!"</div>
+        <p style="color:#d2d2e0;">Designed for KRON:X's official fandom, <strong>SYNC</strong>. Features a matte obsidian-black handle with liquid-chrome accents, a glowing cyber-pink SYNC button, and a faceted crystal dome enclosing a sculpted chrome X and holographic magenta clock core.</p>
+        <div class="modes">
+          <div class="mode-box"><strong>Static Cyber-Pink</strong>Signature neon magenta glow</div>
+          <div class="mode-box"><strong>Overdrive Strobe</strong>High-voltage concert pulse</div>
+          <div class="mode-box"><strong>Clock-Tick Pulse</strong>Rhythmic 1-second heartbeat</div>
+          <div class="mode-box"><strong>Bluetooth Sync</strong>Centralized arena light control</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 KRON:X · NOVA:LINE ENTERTAINMENT. ALL RIGHTS RESERVED.
+  </footer>
+
+  <script>
+    const player = document.getElementById('audioPlayer');
+    const titleEl = document.getElementById('currentTitle');
+    const genreEl = document.getElementById('currentGenre');
+    const items = document.querySelectorAll('.track-item');
+
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        items.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        player.src = item.dataset.src;
+        titleEl.textContent = item.dataset.title;
+        genreEl.textContent = item.dataset.genre;
+        player.play().catch(() => {});
+      });
+    });
+  </script>
+
+</body>
+</html>
