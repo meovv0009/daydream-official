@@ -245,13 +245,88 @@
         url('daydream/group-holiday.jpg'),
         linear-gradient(135deg, #2b2440, #d8c8ff);
     }
-
+    /*
     .block7 .card-banner {
       background-image:
         linear-gradient(to top, rgba(18,18,26,1) 0%, rgba(18,18,26,0.2) 60%),
         linear-gradient(135deg, #1b1614, #ff6b35);
     }
+    */
+    .block7-card {
+  display: flex;
+  flex-direction: column;
+  background: #131317;
+  border: 1px solid #272730;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #f3f3f5;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
 
+.block7-card:hover {
+  transform: translateY(-5px);
+  border-color: #e6192e;
+  box-shadow: 0 10px 28px rgba(230, 25, 46, 0.3);
+}
+
+.block7-card .artist-card-img {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.block7-card .artist-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.block7-card .artist-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #f5c518;
+  color: #000;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 3px;
+}
+
+.block7-card .artist-card-body {
+  padding: 1.35rem;
+}
+
+.block7-card .artist-meta {
+  font-size: 0.75rem;
+  color: #e6192e;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+
+.block7-card .artist-name {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.block7-card .artist-desc {
+  font-size: 0.9rem;
+  color: #9a9aa6;
+  margin-bottom: 1.1rem;
+}
+
+.block7-card .artist-cta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f5c518;
+  letter-spacing: 0.08em;
+}
     .badge {
       position: absolute;
       top: 1rem;
@@ -404,6 +479,7 @@
         </a>
 
         <!-- DAYDREAM -->
+        <!--
         <a href="./daydream/" class="artist-card daydream">
           <div class="card-banner">
             <span class="badge">Active</span>
@@ -417,6 +493,21 @@
             <span class="visit-link">Enter DAYDREAM Site →</span>
           </div>
         </a>
+        -->
+        <a href="block7/index.html" class="artist-card block7-card">
+          <div class="artist-card-img">
+            <img src="block7/assets/group.jpg" alt="BLOCK 7 — OUT OF ORDER" />
+            <span class="artist-tag">NEW RELEASE</span>
+          </div>
+          <div class="artist-card-body">
+            <div class="artist-meta">7-MEMBER BOY GROUP // POP-PUNK & ROCK</div>
+            <h3 class="artist-name">BLOCK 7</h3>
+              <p class="artist-desc">
+              1st Mini Album <strong>OUT OF ORDER</strong> — featuring title track "BROKE THE CLOCK (고장 난 시계)".
+              </p>
+            <span class="artist-cta">ENTER PORTAL →</span>
+          </div>
+      </a>
 
         <!-- BLOCK 7 (Teaser) -->
         <div class="artist-card block7">
