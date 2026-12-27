@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLOCK 7 — OUT OF ORDER | NOVA:LINE ENTERTAINMENT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --surface: #131317;
+      --surface-2: #1c1c22;
+      --crimson: #e6192e;
+      --crimson-glow: rgba(230, 25, 46, 0.45);
+      --hazard: #f5c518;
+      --text: #f3f3f5;
+      --muted: #9a9aa6;
+      --border: #272730;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Hazard Stripe Accent */
+    .hazard-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--hazard),
+        var(--hazard) 14px,
+        #111 14px,
+        #111 28px
+      );
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--crimson);
+    }
+
+    .nav-brand span {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--hazard);
+    }
+
+    .back-portal {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text) !important;
+      background: var(--surface);
+    }
+
+    .back-portal:hover {
+      border-color: var(--crimson);
+      color: var(--crimson) !important;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      width: 100%;
+      background: #000;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.05);
+    }
+
+    .hero-overlay {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--hazard);
+      color: #000;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .hero-title span {
+      color: var(--crimson);
+      text-shadow: 0 0 18px var(--crimson-glow);
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      max-width: 600px;
+      margin-top: 0.5rem;
+      font-size: 0.98rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: #fff;
+      border: 1px solid var(--crimson);
+      box-shadow: 0 0 20px var(--crimson-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #ff243b;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--hazard);
+      border: 1px solid var(--hazard);
+    }
+
+    .btn-outline:hover {
+      background: rgba(245, 197, 24, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .section-header span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--crimson);
+      letter-spacing: 0.1em;
+    }
+
+    /* Discography & Audio Player */
+    .album-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2.2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.8rem;
+      align-items: start;
+    }
+
+    .album-art img {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      display: block;
+    }
+
+    .album-meta {
+      margin-top: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .now-playing {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--crimson);
+      border-radius: 6px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .now-playing-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--hazard);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .now-playing-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin: 0.2rem 0 0.75rem;
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
+      filter: invert(0.92) hue-rotate(180deg);
+    }
+
+    .tracklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .track-item:hover {
+      border-color: var(--hazard);
+      background: #17171d;
+    }
+
+    .track-item.active {
+      border-color: var(--crimson);
+      background: rgba(230, 25, 46, 0.12);
+    }
+
+    .track-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .track-num {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+      font-size: 0.85rem;
+      width: 24px;
+    }
+
+    .track-item.active .track-num {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .track-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .track-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      background: var(--crimson);
+      color: #fff;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+
+    .track-genre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Members Grid */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--crimson);
+    }
+
+    .member-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    .member-info {
+      padding: 1rem;
+    }
+
+    .member-name {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .member-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--hazard);
+      margin-top: 0.2rem;
+    }
+
+    /* Media & Merch Split */
+    .media-merch-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1.4rem;
+    }
+
+    .card-body h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #060608;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 820px) {
+      .album-grid,
+      .media-merch-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hazard-bar"></div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <img src="assets/logo.jpg" alt="BLOCK 7 Logo" />
+        <span>BLOCK 7</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#music">Music</a></li>
+        <li><a href="#members">Members</a></li>
+        <li><a href="#visuals">Visuals</a></li>
+        <li><a href="../index.html" class="back-portal">← NOVA:LINE</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <div class="hero">
+      <img src="assets/banner.jpg" alt="BLOCK 7 OUT OF ORDER Banner" class="hero-img" />
+      <div class="hero-overlay">
+        <div>
+          <span class="hero-tag">THE 1ST MINI ALBUM // OUT NOW</span>
+          <h1 class="hero-title">BLOCK 7 — <span>OUT OF ORDER</span></h1>
+          <p class="hero-sub">
+            Raw pop-punk energy, garage-rock grit, and unapologetic late-night Seoul rebellion. Seven voices, zero apologies.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a href="#music" class="btn btn-primary">▶ Stream Album</a>
+          <a href="#members" class="btn btn-outline">Meet The 7</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discography & Audio Player -->
+    <section id="music">
+      <div class="section-header">
+        <h2>Discography // OUT OF ORDER</h2>
+        <span>NL-B7-001 • 5 TRACKS</span>
+      </div>
+
+      <div class="album-grid">
+        <div class="album-art">
+          <img src="assets/album-cover.jpg" alt="OUT OF ORDER Album Cover" />
+          <div class="album-meta">
+            RELEASED: 2026<br />
+            LABEL: NOVA:LINE ENTERTAINMENT<br />
+            CONCEPT: RIOT VER.
+          </div>
+        </div>
+
+        <div>
+          <div class="now-playing">
+            <div class="now-playing-label">Now Playing</div>
+            <div class="now-playing-title" id="currentTrackTitle">01. BROKE THE CLOCK (고장 난 시계)</div>
+            <audio id="audioPlayer" controls preload="metadata">
+              <source id="audioSource" src="assets/broke-the-clock.mp3" type="audio/mpeg" />
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+
+          <ul class="tracklist" id="tracklist">
+            <li class="track-item active" data-src="assets/broke-the-clock.mp3" data-title="01. BROKE THE CLOCK (고장 난 시계)">
+              <div class="track-left">
+                <span class="track-num">01</span>
+                <span class="track-name">BROKE THE CLOCK (고장 난 시계) <span class="track-badge">TITLE</span></span>
+              </div>
+              <span class="track-genre">Pop-Punk / Electro-Rock</span>
+            </li>
+            <li class="track-item" data-src="assets/crooked-halo.mp3" data-title="02. CROOKED HALO">
+              <div class="track-left">
+                <span class="track-num">02</span>
+                <span class="track-name">CROOKED HALO</span>
+              </div>
+              <span class="track-genre">Garage Rock / Hip-Hop</span>
+            </li>
+            <li class="track-item" data-src="assets/static-youth.mp3" data-title="03. STATIC YOUTH">
+              <div class="track-left">
+                <span class="track-num">03</span>
+                <span class="track-name">STATIC YOUTH</span>
+              </div>
+              <span class="track-genre">Hyper-Punk / Alt-Rock</span>
+            </li>
+            <li class="track-item" data-src="assets/3am-neon.mp3" data-title="04. 3AM NEON">
+              <div class="track-left">
+                <span class="track-num">04</span>
+                <span class="track-name">3AM NEON</span>
+              </div>
+              <span class="track-genre">Britpop / Alt-Rock Ballad</span>
+            </li>
+            <li class="track-item" data-src="assets/no-apologies.mp3" data-title="05. NO APOLOGIES">
+              <div class="track-left">
+                <span class="track-num">05</span>
+                <span class="track-name">NO APOLOGIES</span>
+              </div>
+              <span class="track-genre">Industrial Stadium Anthem</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Members -->
+    <section id="members">
+      <div class="section-header">
+        <h2>Members // RIOT VER.</h2>
+        <span>7-MEMBER BOY GROUP</span>
+      </div>
+
+      <div class="members-grid">
+        <article class="member-card">
+          <img src="assets/jae.jpg" alt="Jae" />
+          <div class="member-info">
+            <div class="member-name">Jae</div>
+            <div class="member-role">Leader • Lead Rapper</div>
+          </div>
+        </article>
+        <article class="member-card">
+          <img src="assets/kian.jpg" alt="Kian" />
+          <div class="member-info">
+            <div class="member-name">Kian</div>
+            <div class="member-role">Main Vocalist</div>
+          </div>
+        </article>
+        <article class="member-card">
+          <img src="assets/doyun.jpg" alt="Doyun" />
+          <div class="member-info">
+            <div class="member-name">Doyun</div>
+            <div class="member-role">Main Rapper</div>
+          </div>
+        </article>
+        <article class="member-card">
+          <img src="assets/ren.jpg" alt="Ren" />
+          <div class="member-info">
+            <div class="member-name">Ren</div>
+            <div class="member-role">Lead Vocalist • Center</div>
+          </div>
+        </article>
+        <article class="member-card">
+          <img src="assets/taeho.jpg" alt="Taeho" />
+          <div class="member-info">
+            <div class="member-name">Taeho</div>
+            <div class="member-role">Lead Vocalist</div>
+          </div>
+        </article>
+        <article class="member-card">
+          <img src="assets/milo.jpg" alt="Milo" />
+          <div class="member-info">
+            <div class="member-name">Milo</div>
+            <div class="member-role">Main Dancer • Rapper</div>
+          </div>
+        </article>
+        <article class="member-card">
+          <img src="assets/siwoo.jpg" alt="Siwoo" />
+          <div class="member-info">
+            <div class="member-name">Siwoo</div>
+            <div class="member-role">Vocalist • Maknae</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Visuals & Official Merch -->
+    <section id="visuals">
+      <div class="section-header">
+        <h2>Official M/V & Merch</h2>
+        <span>OUT OF ORDER ERA</span>
+      </div>
+
+      <div class="media-merch-grid">
+        <div class="card">
+          <img src="assets/yt-thumbnail.jpg" alt="BROKE THE CLOCK Official MV Thumbnail" />
+          <div class="card-body">
+            <h3>BROKE THE CLOCK (고장 난 시계) — Official M/V</h3>
+            <p>High-flash late-night Seoul back-alley chaos. Watch BLOCK 7 tear up the city in their debut title track visual.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="assets/lightstick.jpg" alt="BLOCK 7 Official Lightstick" />
+          <div class="card-body">
+            <h3>Official Lightstick // Ver. 1</h3>
+            <p>Gunmetal steel cage housing a crimson LED B7 gear core with hazard-yellow industrial accents and matching wrist strap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>BLOCK 7</strong> — <strong>NOVA:LINE ENTERTAINMENT</strong><br />
+    © 2026 NOVA:LINE ENTERTAINMENT. ALL RIGHTS RESERVED.
+  </footer>
+
+  <script>
+    const audioPlayer = document.getElementById('audioPlayer');
+    const audioSource = document.getElementById('audioSource');
+    const currentTrackTitle = document.getElementById('currentTrackTitle');
+    const trackItems = document.querySelectorAll('.track-item');
+
+    trackItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        trackItems.forEach((el) => el.classList.remove('active'));
+        item.classList.add('active');
+
+        const newSrc = item.getAttribute('data-src');
+        const newTitle = item.getAttribute('data-title');
+
+        currentTrackTitle.textContent = newTitle;
+        audioSource.src = newSrc;
+        audioPlayer.load();
+        audioPlayer.play().catch(() => {});
+      });
+    });
+  </script>
+</body>
+</html>
