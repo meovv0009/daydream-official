@@ -38,6 +38,37 @@
       overflow-x: hidden;
     }
 
+    .fandom-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 0.45rem 0.9rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--crimson);
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+.fandom-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: 0 0 10px var(--crimson);
+}
+
+.fandom-label {
+  color: var(--muted);
+}
+
+.fandom-name {
+  color: var(--hazard);
+  font-weight: 700;
+}
     /* Hazard Stripe Accent */
     .hazard-bar {
       height: 6px;
@@ -524,6 +555,11 @@
           <p class="hero-sub">
             Raw pop-punk energy, garage-rock grit, and unapologetic late-night Seoul rebellion. Seven voices, zero apologies.
           </p>
+          <div class="fandom-badge">
+            <span class="fandom-dot"></span>
+            <span class="fandom-label">OFFICIAL FANDOM:</span>
+            <strong class="fandom-name">BLOCKHEADS (블록헤즈)</strong>
+          </div>
         </div>
         <div class="btn-row">
           <a href="#music" class="btn btn-primary">▶ Stream Album</a>
